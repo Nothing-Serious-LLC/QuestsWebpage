@@ -1,0 +1,37 @@
+.visa-gift-card {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: min(100%, clamp(17rem, 39svh, 21rem));
+  aspect-ratio: 1.586;
+  container-type: inline-size;
+  border-radius: 1.1rem;
+  background: linear-gradient(115deg, #d5b465, #f3df9f 42%, #e5c777 74%, #d9b760);
+  box-shadow: inset 0 0 0 1px rgb(104 77 28 / .20), 0 8px 20px rgb(74 53 14 / .14);
+  color: #433419;
+  text-align: left;
+}
+.gift-label, .gift-script, .visa-mark { position: absolute; }
+.gift-script {
+  left: 5%; top: -6%;
+  color: #a68338;
+  font: italic 50cqw/1 var(--q-font-serif);
+  letter-spacing: -.055em;
+}
+.gift-label {
+  left: 8%; bottom: 12%;
+  font-size: 3.2cqw;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.visa-mark {
+  width: 20%; height: auto; right: 8%; bottom: 11%;
+  filter: brightness(0) saturate(100%) invert(13%) sepia(72%) saturate(2167%) hue-rotate(213deg) brightness(89%) contrast(111%);
+}
+@media (max-width: 760px) {
+  .visa-gift-card { width: var(--card-width); }
+}
+@media (max-width: 370px) {
+  .invitation h1 { font-size: clamp(32px, 9.6vw, 38px); }
+}
