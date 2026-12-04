@@ -34,8 +34,23 @@
   place-items: center;
 }
 .pass-name {
-  font: italic 43cqw/1 var(--q-font-serif);
+  font: italic 32cqw/1 var(--q-font-serif);
   letter-spacing: -.035em;
+}
+.pass-wordmark {
+  position: absolute;
+  top: 11%;
+  left: 7%;
+  width: 23%;
+  filter: brightness(0) invert(1);
+}
+.pass-term {
+  position: absolute;
+  right: 7%;
+  bottom: 9%;
+  font-size: max(.85rem, 4.1cqw);
+  font-weight: 600;
+  line-height: 1.2;
 }
 @media (max-width: 760px) {
   body { --nav-top: max(10px, env(safe-area-inset-top)); }
@@ -61,4 +76,23 @@
 }
 @media (max-width: 760px) and (max-height: 640px) {
   .invitation { row-gap: 1.1rem; padding-block: .8rem; }
+}
+
+/* Let the document own scrolling. A small viewport stays stable as Safari
+   collapses its toolbar, and longer content can grow naturally. */
+@media (max-width: 760px), (hover: none) and (max-height: 540px) {
+  .interview-pro-page .nav { position: relative; }
+  .interview-pro-page #main { min-height: auto; flex: 1 0 auto; }
+  .interview-pro-page .invitation {
+    row-gap: clamp(1rem, 3svh, 1.65rem);
+    padding-block: clamp(1rem, 3svh, 1.8rem);
+  }
+  .interview-pro-page .footer { padding-block: .85rem max(.85rem, env(safe-area-inset-bottom)); }
+  .interview-pro-page .footer__top { align-items: center; gap: .55rem; }
+  .interview-pro-page .footer__top > img { display: none; }
+  .interview-pro-page .footer__links { justify-content: center; gap: .25rem .85rem; }
+  .interview-pro-page .footer__links a { font-size: .8125rem; }
+  .interview-pro-page .footer__legal { margin-top: .5rem; text-align: center; }
+  .interview-pro-page .glyph { transform: rotate(var(--rot, 0deg)); will-change: auto; }
+  .interview-pro-page .page-head > * { animation: none; }
 }
