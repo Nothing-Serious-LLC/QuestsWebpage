@@ -92,5 +92,19 @@ export function dryTogetherFor(universalLink, presentation, usesPhoneClaim) {
   if (!invitation || invitation !== universalLink ||
       presentation.availability !== 'joinable' ||
       presentation.privacyLevel !== 'COMMUNITY') return null;
-  return dryTogetherContent(usesPhoneClaim);
+  const content = dryTogetherContent(usesPhoneClaim);
+  // Use the public guide cover after the existing share and media checks.
+  // The title and description follow the requested presentation revision.
+  if (!presentation.coverImageUrl) return content;
+  return {
+    ...content,
+    social: {
+      title: `${presentation.title} with ${presentation.hostDisplayName}`,
+      description: presentation.shortDescription,
+      imageUrl: "https://thequestsapp.com/blog/resources/dry-together/Dry-Together-cover.png",
+      imageWidth: 1408,
+      imageHeight: 736,
+      imageAlt: "Faces & Voices of Recovery and Quests",
+    },
+  };
 }
