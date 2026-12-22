@@ -308,7 +308,6 @@ export function questSharePage({
   // The https share link is the first "open" offer: iOS routes it to whichever
   // installed client claims this host, so it never assumes one scheme.
   const universalLink = `${origin}/q/${shareCode}`;
-  const imageUrl = `${origin}/q/${shareCode}/og.png${revisionQuery}`;
   const pageTitle = presentation.availability === "ended"
     ? `${presentation.title} has ended | Quests`
     : `Join ${presentation.title} on Quests`;
@@ -323,13 +322,17 @@ export function questSharePage({
   const categoryBackground = categoryVisual.background;
   const socialProof = escapeHtml(participantLabel(presentation.participantCount));
   const isEnded = presentation.availability === "ended";
-  const shareHeadline = isEnded ? "This Quest has ended" : "You’ve been invited to a Quest";
   const pageHeadline = isEnded ? "This Quest has ended" : "You’ve been invited!";
   const usesPhoneClaim =
     !isEnded &&
     (interactionMode === "phone" || interactionMode === "phone-demo");
   const campaign = dryTogetherFor(universalLink, presentation, usesPhoneClaim);
   const canonicalUrl = campaign ? universalLink : revisionUrl;
+  const social = campaign?.social;
+  const shareHeadline = escapeHtml(social?.title ?? (isEnded ? "This Quest has ended" : "You’ve been invited to a Quest"));
+  const shareDescription = escapeHtml(social?.description ?? pageDescription);
+  const imageUrl = social?.imageUrl ?? `${origin}/q/${shareCode}/og.png${revisionQuery}`;
+  const imageAlt = escapeHtml(social?.imageAlt ?? `Invitation to ${presentation.title}`);
   const phoneScript = usesPhoneClaim
     ? questPhoneClaimScript({
       shareCode,
@@ -407,20 +410,20 @@ export function questSharePage({
     ${interactionMode === "staging-app-only" || interactionMode === "phone-demo" ? "" : `<meta name="apple-itunes-app" content="app-id=${handoff.appStoreId}, app-argument=${escapeHtml(canonicalUrl)}" />`}
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
     <meta property="og:title" content="${shareHeadline}" />
-    <meta property="og:description" content="${safeDescription}" />
+    <meta property="og:description" content="${shareDescription}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Quests" />
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:image" content="${escapeHtml(imageUrl)}" />
     <meta property="og:image:secure_url" content="${escapeHtml(imageUrl)}" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="${QUEST_OG_WIDTH}" />
-    <meta property="og:image:height" content="${QUEST_OG_HEIGHT}" />
-    <meta property="og:image:alt" content="Invitation to ${safeTitle}" />
+    <meta property="og:image:width" content="${social?.imageWidth ?? QUEST_OG_WIDTH}" />
+    <meta property="og:image:height" content="${social?.imageHeight ?? QUEST_OG_HEIGHT}" />
+    <meta property="og:image:alt" content="${imageAlt}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${shareHeadline}" />
-    <meta name="twitter:description" content="${safeDescription}" />
-    <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
+    <meta name="twitter:description" content="${shareDescription}" />
+    <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />${social ? `\n    <meta name="twitter:image:alt" content="${imageAlt}" />` : ""}
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="apple-touch-icon" href="/icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
