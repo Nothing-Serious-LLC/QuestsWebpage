@@ -15,7 +15,8 @@
         "appID": "YAJG48SHDF.info.nothingserious.quests.staging",
         "paths": [
           "/q/*",
-          "/p/*"
+          "/p/*",
+          "/social/tiktok/callback"
         ]
       }
     ]

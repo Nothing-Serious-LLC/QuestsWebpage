@@ -606,6 +606,18 @@ test("schemas v2 and v3 preserve the v1 contract and v3 custom icon metadata", a
   }, { supabaseUrl: SUPABASE_URL });
   assert.ok(v3);
   assert.equal(v3.presentationVersion, 3);
+
+  // C-10: links published by the poster sharing function carry version 4 with
+  // the same fields, and read exactly as version 3.
+  const v4 = normalizeQuestSharePresentation({
+    ...raw,
+    presentationVersion: 4,
+  }, { supabaseUrl: SUPABASE_URL });
+  assert.deepEqual({ ...v4, presentationVersion: 3 }, normalizeQuestSharePresentation({
+    ...raw,
+    presentationVersion: 3,
+  }, { supabaseUrl: SUPABASE_URL }));
+  assert.equal(v4.presentationVersion, 4);
   assert.equal(v3.icon, "plump-v1:color/paint-palette");
   assert.equal(v3.iconColor, "#F0925B");
 
@@ -657,7 +669,7 @@ test("schemas v2 and v3 preserve the v1 contract and v3 custom icon metadata", a
   assert.equal(
     normalizeQuestSharePresentation({
       ...raw,
-      presentationVersion: 4,
+      presentationVersion: 5,
     }, { supabaseUrl: SUPABASE_URL }),
     null,
   );
@@ -1160,8 +1172,11 @@ test("Quest, Profile, link claim, association, and route contracts remain presen
   );
   assert.deepEqual(
     aasa.applinks.details[1].paths,
-    ["/q/*", "/p/*"],
+    ["/q/*", "/p/*", "/social/tiktok/callback"],
   );
+
+  assert.ok(!aasa.applinks.details[0].paths.includes("/social/tiktok/callback"));
+  assert.deepEqual(aasa, JSON.parse(await readFile(new URL(".well-known/apple-app-site-association.json", ROOT), "utf8")));
 
   const profileRoute = await readFile(new URL("functions/p/[[path]].js", ROOT), "utf8");
   const phoneEndpoint = await readFile(new URL("functions/api/link-claims/start.js", ROOT), "utf8");

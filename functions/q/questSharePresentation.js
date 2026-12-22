@@ -1,5 +1,5 @@
 export const QUEST_SHARE_PRESENTATION_VERSION = 3;
-export const QUEST_SHARE_PRESENTATION_VERSIONS = new Set([1, 2, 3]);
+export const QUEST_SHARE_PRESENTATION_VERSIONS = new Set([1, 2, 3, 4]);
 export const QUEST_SHARE_CODE_PATTERN = /^[A-HJ-NP-Za-hj-kmnp-z2-9]{8}$/;
 export const QUEST_SHARE_REVISION_PATTERN = /^[1-9][0-9]{0,9}$/;
 
