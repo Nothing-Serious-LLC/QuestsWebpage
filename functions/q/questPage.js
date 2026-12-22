@@ -1,3 +1,4 @@
+import { dryTogetherFor } from "./dryTogether.js";
 import {
   ICON_CREATIVITY,
   ICON_GROWTH,
@@ -303,7 +304,7 @@ export function questSharePage({
     : revision > 0
       ? `?r=${revision}`
       : "";
-  const canonicalUrl = `${origin}/q/${shareCode}${revisionQuery}`;
+  const revisionUrl = `${origin}/q/${shareCode}${revisionQuery}`;
   // The https share link is the first "open" offer: iOS routes it to whichever
   // installed client claims this host, so it never assumes one scheme.
   const universalLink = `${origin}/q/${shareCode}`;
@@ -327,6 +328,8 @@ export function questSharePage({
   const usesPhoneClaim =
     !isEnded &&
     (interactionMode === "phone" || interactionMode === "phone-demo");
+  const campaign = dryTogetherFor(universalLink, presentation, usesPhoneClaim);
+  const canonicalUrl = campaign ? universalLink : revisionUrl;
   const phoneScript = usesPhoneClaim
     ? questPhoneClaimScript({
       shareCode,
@@ -568,7 +571,7 @@ export function questSharePage({
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important;
           animation-duration: .01ms !important; animation-delay: 0s !important; }
-      }
+      }${campaign ? "\n      " + campaign.styles : ""}
     </style>
   </head>
   <body>
@@ -585,7 +588,7 @@ export function questSharePage({
         ${coverMarkup(presentation)}
         <div class="quest-content">
           <div class="medallion">${questIconMarkup(presentation)}</div>
-          <h2 class="quest-title">${safeTitle}</h2>
+          <h2 class="quest-title">${safeTitle}</h2>${campaign ? "\n          " + campaign.dates : ""}
           ${presentation.shortDescription ? `<p class="quest-description">${escapeHtml(presentation.shortDescription)}</p>` : ""}
           <div class="pills">${pillMarkup(presentation)}</div>
           ${checkInRuleMarkup(presentation)}
@@ -598,11 +601,11 @@ export function questSharePage({
       </article>
       ${usesPhoneClaim ? desktopHandoff : ""}
       </div>
-
+${campaign ? "\n      " + campaign.safety : ""}
       ${actionPanel}
       </div>
 
-      ${openAppSlot}
+      ${openAppSlot}${campaign ? "\n      " + campaign.support : ""}
 
       <footer>
         <a href="https://thequestsapp.com/privacy.html">Privacy</a> &middot;
