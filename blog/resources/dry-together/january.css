@@ -29,6 +29,15 @@
   background: linear-gradient(to bottom, var(--q-page) calc(100% - 12px), transparent);
 }
 .january-event .nav__cta { white-space: nowrap; }
+/* Let the longer discovery label wrap after registration closes. */
+@media (max-width: 425px) {
+  .january-event .nav__cta[href="/"] {
+    max-width: 54%;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
 @media (max-width: 350px) {
   .january-event .nav__cta { padding-inline: 12px; }
 }
